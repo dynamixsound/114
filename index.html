@@ -1,0 +1,1470 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Cozinha Portuguesa — DynamiX SounD</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Josefin+Sans:wght@300;400;600;700&family=IM+Fell+English:ital@1&display=swap');
+
+:root {
+  --terra: #c4622d;
+  --terra-dim: #8b3e18;
+  --terra-light: #e8845a;
+  --olive: #4a5c2f;
+  --olive-light: #6b8042;
+  --gold: #d4a843;
+  --gold-dim: #9a7520;
+  --cream: #f5efe0;
+  --cream-dim: #d4c9a8;
+  --dark: #12100a;
+  --dark2: #1c1810;
+  --dark3: #252018;
+  --panel: rgba(30,25,15,0.92);
+  --border: rgba(212,168,67,0.22);
+  --border-strong: rgba(212,168,67,0.45);
+  --azul: #2d5a8e;
+  --azul-light: #4a82c4;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Josefin Sans', sans-serif;
+  background: var(--dark);
+  color: var(--cream);
+  min-height: 100vh;
+  padding: 0 0 80px;
+  background-image:
+    radial-gradient(ellipse at 15% 0%, rgba(196,98,45,0.18) 0%, transparent 45%),
+    radial-gradient(ellipse at 85% 100%, rgba(74,92,47,0.2) 0%, transparent 45%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60'%3E%3Crect width='60' height='60' fill='none'/%3E%3Cpath d='M30 2 L58 30 L30 58 L2 30 Z' fill='none' stroke='rgba(212,168,67,0.04)' stroke-width='1'/%3E%3Ccircle cx='30' cy='30' r='4' fill='none' stroke='rgba(212,168,67,0.05)' stroke-width='1'/%3E%3C/svg%3E");
+}
+
+/* ══ HEADER ══ */
+.site-header {
+  background: linear-gradient(180deg, rgba(18,16,10,1) 0%, rgba(18,16,10,0.85) 100%);
+  border-bottom: 1px solid var(--border-strong);
+  padding: 28px 40px 22px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.site-header::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: repeating-linear-gradient(90deg,
+    transparent 0px, transparent 59px,
+    rgba(212,168,67,0.06) 60px);
+  pointer-events: none;
+}
+
+.site-header::after {
+  content: '❧ DynamiX SounD ❧';
+  position: absolute;
+  bottom: 6px; left: 50%;
+  transform: translateX(-50%);
+  font-family: 'IM Fell English', serif;
+  font-style: italic;
+  font-size: 0.72em;
+  color: var(--gold-dim);
+  letter-spacing: 3px;
+  white-space: nowrap;
+}
+
+.site-header h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: 2.6em;
+  font-weight: 900;
+  color: var(--terra-light);
+  letter-spacing: 1px;
+  text-shadow: 0 2px 20px rgba(196,98,45,0.4), 0 0 60px rgba(196,98,45,0.15);
+  position: relative;
+}
+
+.site-header h1 em {
+  font-style: italic;
+  color: var(--gold);
+}
+
+.site-header p {
+  font-size: 0.78em;
+  letter-spacing: 4px;
+  color: var(--cream-dim);
+  margin-top: 6px;
+  text-transform: uppercase;
+}
+
+/* ══ LAYOUT ══ */
+.main {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 36px 24px 0;
+}
+
+/* ══ SECTION LABELS ══ */
+.sec-label {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.05em;
+  font-weight: 700;
+  color: var(--gold);
+  letter-spacing: 1px;
+  margin: 36px 0 16px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.sec-label span.tile {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px; height: 28px;
+  background: var(--terra);
+  border-radius: 4px;
+  font-family: 'Josefin Sans', sans-serif;
+  font-size: 0.7em;
+  font-weight: 700;
+  color: white;
+  letter-spacing: 0;
+  flex-shrink: 0;
+}
+
+/* ══ GRID ══ */
+.g2 { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+.g3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 18px; }
+.g4 { display: grid; grid-template-columns: 1fr 1fr 1fr 1fr; gap: 14px; }
+
+/* ══ FIELDS ══ */
+.field { display: flex; flex-direction: column; gap: 6px; }
+
+label.fl {
+  font-size: 0.68em;
+  letter-spacing: 3px;
+  color: var(--cream-dim);
+  text-transform: uppercase;
+  font-weight: 600;
+}
+
+select, input[type="text"], input[type="number"], textarea {
+  background: rgba(255,255,255,0.05);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  color: var(--cream);
+  font-family: 'Josefin Sans', sans-serif;
+  font-size: 0.9em;
+  padding: 9px 12px;
+  width: 100%;
+  appearance: none;
+  transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
+}
+
+select:focus, input:focus, textarea:focus {
+  outline: none;
+  border-color: var(--gold-dim);
+  background: rgba(255,255,255,0.08);
+  box-shadow: 0 0 0 2px rgba(212,168,67,0.12);
+}
+
+select option, select optgroup {
+  background: #1c1810;
+  color: var(--cream);
+}
+
+/* ══ MULTI-SELECT CHIP GROUP ══ */
+.chip-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.chip {
+  padding: 5px 13px;
+  border-radius: 20px;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--cream-dim);
+  font-family: 'Josefin Sans', sans-serif;
+  font-size: 0.75em;
+  letter-spacing: 1px;
+  cursor: pointer;
+  transition: all 0.18s;
+  user-select: none;
+  font-weight: 600;
+}
+
+.chip:hover { border-color: var(--gold-dim); color: var(--gold); }
+
+.chip.on {
+  background: var(--terra);
+  border-color: var(--terra);
+  color: white;
+  box-shadow: 0 2px 8px rgba(196,98,45,0.35);
+}
+
+.chip.on.olive {
+  background: var(--olive);
+  border-color: var(--olive-light);
+}
+
+.chip.on.blue {
+  background: var(--azul);
+  border-color: var(--azul-light);
+}
+
+/* ══ FUSION PREVIEW ══ */
+.fusion-badge {
+  margin-top: 10px;
+  padding: 10px 16px;
+  background: rgba(196,98,45,0.1);
+  border: 1px dashed rgba(196,98,45,0.4);
+  border-radius: 8px;
+  font-family: 'IM Fell English', serif;
+  font-style: italic;
+  font-size: 1em;
+  color: var(--terra-light);
+  min-height: 38px;
+}
+
+/* ══ VOCALIST PANEL ══ */
+.vocalist-panel {
+  background: rgba(212,168,67,0.06);
+  border: 1px solid var(--border-strong);
+  border-radius: 12px;
+  padding: 22px;
+}
+
+.v-tabs {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 18px;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 14px;
+}
+
+.v-tab {
+  padding: 7px 18px;
+  border-radius: 6px;
+  font-family: 'Josefin Sans', sans-serif;
+  font-size: 0.72em;
+  letter-spacing: 2px;
+  font-weight: 700;
+  text-transform: uppercase;
+  cursor: pointer;
+  border: 1px solid #333;
+  background: transparent;
+  color: #666;
+  transition: all 0.2s;
+}
+
+.v-tab.on {
+  border-color: var(--terra);
+  color: var(--terra-light);
+  background: rgba(196,98,45,0.12);
+}
+
+.v-mode { display: none; }
+.v-mode.on { display: block; }
+
+/* Gender selector */
+.gender-row {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+.gender-btn {
+  flex: 1;
+  padding: 12px 8px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: transparent;
+  color: var(--cream-dim);
+  font-family: 'Josefin Sans', sans-serif;
+  font-size: 0.8em;
+  font-weight: 700;
+  letter-spacing: 2px;
+  cursor: pointer;
+  text-align: center;
+  transition: all 0.18s;
+}
+
+.gender-btn:hover { border-color: var(--gold-dim); }
+.gender-btn.on {
+  background: var(--terra);
+  border-color: var(--terra-light);
+  color: white;
+  box-shadow: 0 3px 12px rgba(196,98,45,0.4);
+}
+
+/* Vocal toggle */
+.v-toggle-row {
+  display: flex;
+  gap: 0;
+  margin-top: 16px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.v-toggle-btn {
+  flex: 1;
+  padding: 10px;
+  border: none;
+  background: transparent;
+  color: var(--cream-dim);
+  font-family: 'Josefin Sans', sans-serif;
+  font-size: 0.72em;
+  font-weight: 700;
+  letter-spacing: 1px;
+  cursor: pointer;
+  border-right: 1px solid var(--border);
+  transition: all 0.18s;
+  text-align: center;
+}
+
+.v-toggle-btn:last-child { border-right: none; }
+
+.v-toggle-btn.on {
+  background: var(--azul);
+  color: white;
+}
+
+/* ══ SONG STRUCTURE ══ */
+.structure-area {
+  background: var(--dark2);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 20px;
+}
+
+.block-palette {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 20px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--border);
+}
+
+.add-block-btn {
+  padding: 7px 14px;
+  border: 1px dashed var(--border-strong);
+  border-radius: 6px;
+  background: transparent;
+  color: var(--gold-dim);
+  font-family: 'Josefin Sans', sans-serif;
+  font-size: 0.74em;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  cursor: pointer;
+  transition: all 0.18s;
+}
+
+.add-block-btn:hover {
+  border-color: var(--gold);
+  color: var(--gold);
+  background: rgba(212,168,67,0.08);
+}
+
+.blocks-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.song-block {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  overflow: hidden;
+  transition: border-color 0.2s;
+}
+
+.song-block:hover { border-color: var(--border-strong); }
+
+.block-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  background: rgba(255,255,255,0.04);
+  cursor: pointer;
+  user-select: none;
+}
+
+.block-type-pill {
+  padding: 3px 12px;
+  border-radius: 12px;
+  font-size: 0.68em;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: white;
+  flex-shrink: 0;
+}
+
+.pill-verse     { background: var(--olive); }
+.pill-chorus    { background: var(--terra); }
+.pill-bridge    { background: var(--azul); }
+.pill-pre       { background: #6b4e8a; }
+.pill-build     { background: #8a6b1a; }
+.pill-drop      { background: #8a2a2a; }
+.pill-solo      { background: #2a6b6b; }
+.pill-outro     { background: #4a4a4a; }
+
+.block-move-btns {
+  display: flex;
+  gap: 4px;
+  margin-left: auto;
+}
+
+.move-btn, .delete-btn {
+  width: 26px; height: 26px;
+  border: 1px solid #333;
+  border-radius: 4px;
+  background: transparent;
+  color: #666;
+  cursor: pointer;
+  font-size: 0.8em;
+  display: flex; align-items: center; justify-content: center;
+  transition: all 0.15s;
+}
+
+.move-btn:hover { border-color: var(--gold-dim); color: var(--gold); }
+.delete-btn:hover { border-color: #a33; color: #f55; }
+
+.block-body {
+  padding: 14px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.block-body textarea {
+  min-height: 80px;
+  font-size: 0.85em;
+  line-height: 1.6;
+  resize: vertical;
+  grid-column: 1 / -1;
+}
+
+/* ══ INSTRUMENT LIBRARY ══ */
+.inst-library {
+  background: var(--dark2);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 20px;
+}
+
+.inst-group-label {
+  font-family: 'Playfair Display', serif;
+  font-size: 0.82em;
+  font-weight: 700;
+  color: var(--terra-light);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin: 14px 0 8px;
+  padding-left: 4px;
+  border-left: 3px solid var(--terra);
+  padding-bottom: 2px;
+}
+
+.inst-group-label:first-child { margin-top: 0; }
+
+.inst-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 6px; }
+
+.inst-chip {
+  padding: 5px 12px;
+  border: 1px solid rgba(212,168,67,0.2);
+  border-radius: 16px;
+  background: rgba(255,255,255,0.04);
+  color: var(--cream-dim);
+  font-family: 'Josefin Sans', sans-serif;
+  font-size: 0.74em;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  cursor: pointer;
+  transition: all 0.15s;
+  user-select: none;
+}
+
+.inst-chip:hover { border-color: var(--gold-dim); color: var(--cream); }
+
+.inst-chip.selected {
+  background: rgba(74,92,47,0.5);
+  border-color: var(--olive-light);
+  color: var(--cream);
+}
+
+.inst-selected-display {
+  margin-top: 14px;
+  padding: 10px 14px;
+  background: rgba(74,92,47,0.2);
+  border: 1px dashed rgba(107,128,66,0.5);
+  border-radius: 8px;
+  font-size: 0.82em;
+  color: var(--olive-light);
+  min-height: 40px;
+  line-height: 1.7;
+}
+
+/* ══ PRODUCTION & MISC ══ */
+.hint {
+  font-size: 0.72em;
+  color: #666;
+  margin-top: 4px;
+  line-height: 1.5;
+}
+
+/* ══ GENERATE ══ */
+.generate-btn {
+  width: 100%;
+  padding: 18px;
+  margin-top: 32px;
+  background: linear-gradient(135deg, var(--terra), var(--terra-dim));
+  color: white;
+  border: none;
+  border-radius: 10px;
+  font-family: 'Playfair Display', serif;
+  font-size: 1.15em;
+  font-weight: 700;
+  font-style: italic;
+  letter-spacing: 2px;
+  cursor: pointer;
+  transition: all 0.2s;
+  box-shadow: 0 4px 24px rgba(196,98,45,0.4);
+}
+
+.generate-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 32px rgba(196,98,45,0.55);
+  background: linear-gradient(135deg, var(--terra-light), var(--terra));
+}
+
+/* ══ OUTPUT ══ */
+.output-panel {
+  display: none;
+  margin-top: 32px;
+  background: var(--dark2);
+  border: 1px solid var(--border-strong);
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.output-panel.show { display: block; }
+
+.output-header {
+  background: linear-gradient(90deg, var(--terra-dim), var(--dark3));
+  padding: 14px 22px;
+  font-family: 'Playfair Display', serif;
+  font-size: 0.95em;
+  font-weight: 700;
+  letter-spacing: 2px;
+  color: var(--cream);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.char-pill {
+  font-family: 'Josefin Sans', sans-serif;
+  font-size: 0.75em;
+  padding: 3px 10px;
+  border-radius: 12px;
+  background: rgba(0,0,0,0.3);
+  color: var(--cream-dim);
+}
+
+.char-pill.warn { color: #ff6b6b; }
+
+.output-tabs {
+  display: flex;
+  border-bottom: 1px solid var(--border);
+}
+
+.out-tab {
+  padding: 10px 20px;
+  background: transparent;
+  border: none;
+  border-right: 1px solid var(--border);
+  color: #666;
+  font-family: 'Josefin Sans', sans-serif;
+  font-size: 0.75em;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.18s;
+}
+
+.out-tab.on { color: var(--gold); background: rgba(212,168,67,0.06); }
+.out-tab:last-child { border-right: none; }
+
+.out-pane { display: none; padding: 22px; }
+.out-pane.on { display: block; }
+
+.prompt-text {
+  background: rgba(0,0,0,0.4);
+  border: 1px solid rgba(212,168,67,0.12);
+  border-radius: 8px;
+  padding: 18px;
+  color: var(--cream-dim);
+  font-family: 'Josefin Sans', sans-serif;
+  font-size: 0.85em;
+  line-height: 1.85;
+  white-space: pre-wrap;
+  max-height: 640px;
+  overflow-y: auto;
+}
+
+.btn-row {
+  display: flex;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.copy-btn {
+  padding: 9px 20px;
+  border: 1px solid var(--olive-light);
+  background: rgba(74,92,47,0.2);
+  color: var(--olive-light);
+  border-radius: 6px;
+  font-family: 'Josefin Sans', sans-serif;
+  font-size: 0.85em;
+  font-weight: 700;
+  letter-spacing: 1px;
+  cursor: pointer;
+  transition: all 0.18s;
+}
+
+.copy-btn:hover { background: rgba(74,92,47,0.4); color: var(--cream); }
+
+/* ══ DIVIDER ORNAMENT ══ */
+.ornament {
+  text-align: center;
+  color: var(--gold-dim);
+  font-family: 'IM Fell English', serif;
+  font-size: 1.2em;
+  margin: 30px 0 0;
+  opacity: 0.5;
+  letter-spacing: 8px;
+}
+
+/* ══ RESPONSIVE ══ */
+@media (max-width: 700px) {
+  .g2, .g3, .g4 { grid-template-columns: 1fr; }
+  .block-body { grid-template-columns: 1fr; }
+  .block-body textarea { grid-column: 1; }
+  .site-header h1 { font-size: 1.8em; }
+}
+</style>
+</head>
+<body>
+
+<!-- ══ HEADER ══ -->
+<header class="site-header">
+  <h1>A <em>Cozinha</em> Portuguesa</h1>
+  <p>Portuguese Song Generator &nbsp;·&nbsp; Lusophone Only &nbsp;·&nbsp; DynamiX SounD</p>
+</header>
+
+<main class="main">
+
+<!-- ══════════════════════════════
+     1. GENRE ENGINE
+══════════════════════════════ -->
+<div class="sec-label"><span class="tile">01</span> Genre &amp; Fusion</div>
+
+<div class="g2">
+  <div class="field">
+    <label class="fl">Primary Genre</label>
+    <select id="genre1" onchange="updateFusion()">
+      <optgroup label="── FADO ──">
+        <option value="Fado de Lisboa">Fado de Lisboa</option>
+        <option value="Fado de Coimbra">Fado de Coimbra</option>
+        <option value="Fado Canção">Fado Canção</option>
+        <option value="Fado Moderno">Fado Moderno</option>
+        <option value="Fado Fusão">Fado Fusão</option>
+      </optgroup>
+      <optgroup label="── FOLK PORTUGUÊS ──">
+        <option value="Desgarrada">Desgarrada</option>
+        <option value="Vira">Vira</option>
+        <option value="Chula">Chula</option>
+        <option value="Bailarico">Bailarico</option>
+        <option value="Concertina Music">Concertina Music</option>
+        <option value="Guitarradas">Guitarradas</option>
+        <option value="Cante Alentejano">Cante Alentejano</option>
+        <option value="Rancho Folclórico">Rancho Folclórico</option>
+        <option value="Corridinho">Corridinho</option>
+        <option value="Malhão">Malhão</option>
+        <option value="Fandango">Fandango</option>
+      </optgroup>
+      <optgroup label="── POP / ROCK / URBAN ──">
+        <option value="Pimba">Pimba</option>
+        <option value="Pop Português">Pop Português</option>
+        <option value="Rock Português">Rock Português</option>
+        <option value="Hip-Hop Tuga">Hip-Hop Tuga</option>
+        <option value="Trap Tuga">Trap Tuga</option>
+        <option value="R&B Português">R&amp;B Português</option>
+        <option value="Reggae Tuga">Reggae Tuga</option>
+        <option value="Nova Canção">Nova Canção</option>
+        <option value="Música Popular Portuguesa">Música Popular Portuguesa</option>
+      </optgroup>
+      <optgroup label="── LUSOPHONE AFRICA ──">
+        <option value="Kizomba">Kizomba</option>
+        <option value="Kuduro">Kuduro</option>
+        <option value="Semba">Semba</option>
+        <option value="Afrohouse Luanda">Afrohouse Luanda</option>
+        <option value="Batukadeiras">Batukadeiras</option>
+      </optgroup>
+      <optgroup label="── CABO VERDE ──">
+        <option value="Morna">Morna</option>
+        <option value="Coladeira">Coladeira</option>
+        <option value="Funaná">Funaná</option>
+        <option value="Batuque Cabo-Verdiano">Batuque Cabo-Verdiano</option>
+        <option value="Tabanka">Tabanka</option>
+      </optgroup>
+      <optgroup label="── BRAZIL / LUSÓFONO ──">
+        <option value="Forró">Forró</option>
+        <option value="Samba">Samba</option>
+        <option value="Axé">Axé</option>
+        <option value="MPB (Música Popular Brasileira)">MPB</option>
+        <option value="Pagode">Pagode</option>
+      </optgroup>
+    </select>
+  </div>
+
+  <div class="field">
+    <label class="fl">Language</label>
+    <select id="lang_sel">
+      <option value="PT-PT European Portuguese phonetics NOT Brazilian">Português Europeu (PT-PT, not Brazilian)</option>
+      <option value="Azorean island Portuguese pronunciation PT-PT">Português Açoriano</option>
+      <option value="continental Portuguese accent PT-PT">Português Continental</option>
+      <option value="Brazilian Portuguese">Português Brasileiro</option>
+      <option value="Portuguese and English code-switch PT-PT primary">Português + English (PT-PT first)</option>
+      <option value="Cape Verdean Creole and Portuguese">Crioulo Cabo-Verdiano + Português</option>
+      <option value="Angolan Portuguese accent">Português Angolano</option>
+      <option value="Mozambican Portuguese accent">Português Moçambicano</option>
+    </select>
+    <div class="hint">Controls vocal phonetics lock in the style prompt</div>
+  </div>
+</div>
+
+<div class="field" style="margin-top:16px;">
+  <label class="fl">Secondary Fusion Genre(s) — select multiple</label>
+  <div class="chip-group" id="fusion_chips">
+    <span class="chip" onclick="toggleChip(this,'fusion')">Fado</span>
+    <span class="chip" onclick="toggleChip(this,'fusion')">Desgarrada</span>
+    <span class="chip" onclick="toggleChip(this,'fusion')">Pimba</span>
+    <span class="chip" onclick="toggleChip(this,'fusion')">Hip-Hop Tuga</span>
+    <span class="chip" onclick="toggleChip(this,'fusion')">Trap</span>
+    <span class="chip" onclick="toggleChip(this,'fusion')">Kuduro</span>
+    <span class="chip" onclick="toggleChip(this,'fusion')">Kizomba</span>
+    <span class="chip" onclick="toggleChip(this,'fusion')">Semba</span>
+    <span class="chip" onclick="toggleChip(this,'fusion')">Morna</span>
+    <span class="chip" onclick="toggleChip(this,'fusion')">Funaná</span>
+    <span class="chip" onclick="toggleChip(this,'fusion')">House</span>
+    <span class="chip" onclick="toggleChip(this,'fusion')">Techno</span>
+    <span class="chip" onclick="toggleChip(this,'fusion')">Electronic</span>
+    <span class="chip" onclick="toggleChip(this,'fusion')">Reggae</span>
+    <span class="chip" onclick="toggleChip(this,'fusion')">Dancehall</span>
+    <span class="chip" onclick="toggleChip(this,'fusion')">Dembow</span>
+    <span class="chip" onclick="toggleChip(this,'fusion')">R&amp;B / Soul</span>
+    <span class="chip" onclick="toggleChip(this,'fusion')">Jazz</span>
+    <span class="chip" onclick="toggleChip(this,'fusion')">Bossa Nova</span>
+    <span class="chip" onclick="toggleChip(this,'fusion')">Afrobeats</span>
+    <span class="chip" onclick="toggleChip(this,'fusion')">Amapiano</span>
+    <span class="chip" onclick="toggleChip(this,'fusion')">Funk</span>
+    <span class="chip" onclick="toggleChip(this,'fusion')">Forró</span>
+    <span class="chip" onclick="toggleChip(this,'fusion')">Samba</span>
+    <span class="chip" onclick="toggleChip(this,'fusion')">Rock</span>
+    <span class="chip" onclick="toggleChip(this,'fusion')">Metal</span>
+    <span class="chip" onclick="toggleChip(this,'fusion')">Synthwave</span>
+    <span class="chip" onclick="toggleChip(this,'fusion')">Lo-fi Hip-Hop</span>
+  </div>
+  <div class="fusion-badge" id="fusion_display">Seleciona géneros para criar fusão…</div>
+</div>
+
+<!-- ══════════════════════════════
+     2. VOCALIST
+══════════════════════════════ -->
+<div class="sec-label"><span class="tile">02</span> Vocalista</div>
+
+<div class="vocalist-panel">
+  <div class="v-tabs">
+    <button class="v-tab on" onclick="setVMode('standard',this)">ESTILO LIVRE</button>
+    <button class="v-tab" onclick="setVMode('sample',this)">AMOSTRA DE ÁUDIO / VOCALISTA PRÓPRIO</button>
+    <button class="v-tab" onclick="setVMode('instrumental',this)">INSTRUMENTAL</button>
+  </div>
+
+  <div class="v-mode on" id="vmode_standard">
+    <!-- Gender -->
+    <label class="fl" style="margin-bottom:8px">Voz</label>
+    <div class="gender-row">
+      <button class="gender-btn on" onclick="setGender(this,'Male')">♂ MASCULINA</button>
+      <button class="gender-btn" onclick="setGender(this,'Female')">♀ FEMININA</button>
+      <button class="gender-btn" onclick="setGender(this,'Duo')">♂♀ DUO</button>
+    </div>
+    <input type="hidden" id="vocal_gender" value="Male">
+
+    <!-- Vocal style chips -->
+    <label class="fl" style="margin-bottom:8px">Estilo Vocal — seleciona vários</label>
+    <div class="chip-group" id="vstyle_chips">
+      <span class="chip" onclick="toggleChip(this,'vstyle')">Saudade / Melancólico</span>
+      <span class="chip" onclick="toggleChip(this,'vstyle')">Poderoso / Belted</span>
+      <span class="chip" onclick="toggleChip(this,'vstyle')">Soulful</span>
+      <span class="chip" onclick="toggleChip(this,'vstyle')">Rouco / Raspy</span>
+      <span class="chip" onclick="toggleChip(this,'vstyle')">Smooth / Suave</span>
+      <span class="chip" onclick="toggleChip(this,'vstyle')">Apaixonado</span>
+      <span class="chip" onclick="toggleChip(this,'vstyle')">Rap Urbano / Street Flow</span>
+      <span class="chip" onclick="toggleChip(this,'vstyle')">Rap Melódico</span>
+      <span class="chip" onclick="toggleChip(this,'vstyle')">Voz Fado Tradicional</span>
+      <span class="chip" onclick="toggleChip(this,'vstyle')">Playful / Pimba Energy</span>
+      <span class="chip" onclick="toggleChip(this,'vstyle')">Warm / Quente</span>
+      <span class="chip" onclick="toggleChip(this,'vstyle')">Alta Energia</span>
+      <span class="chip" onclick="toggleChip(this,'vstyle')">Auto-tuned</span>
+      <span class="chip" onclick="toggleChip(this,'vstyle')">Folk Cru / Raw Folk</span>
+      <span class="chip" onclick="toggleChip(this,'vstyle')">Gospel / Espiritual</span>
+      <span class="chip" onclick="toggleChip(this,'vstyle')">Cante Alentejano a cappella</span>
+      <span class="chip" onclick="toggleChip(this,'vstyle')">Desgarrada improvisation</span>
+      <span class="chip" onclick="toggleChip(this,'vstyle')">Morna saudade phrasing</span>
+      <span class="chip" onclick="toggleChip(this,'vstyle')">Kuduro aggressive energy</span>
+    </div>
+
+    <div class="g2" style="margin-top:16px;">
+      <div class="field">
+        <label class="fl">Artista de Referência (opcional)</label>
+        <input type="text" id="ref_artist" placeholder="ex: Amália Rodrigues, Dino d'Santiago, Buraka Som Sistema…">
+        <div class="hint">Deixa em branco se não quiseres influência específica</div>
+      </div>
+      <div class="field">
+        <label class="fl">Efeitos Vocais</label>
+        <select id="vocal_fx">
+          <option value="">— nenhum —</option>
+          <option value="light auto-tune shimmer">Auto-tune suave</option>
+          <option value="heavy auto-tune robotic">Auto-tune pesado / robótico</option>
+          <option value="no pitch correction raw">Sem correção de pitch — cru</option>
+          <option value="short plate reverb on vocals">Plate reverb curto</option>
+          <option value="cathedral reverb on vocals">Reverb de catedral</option>
+          <option value="telephone filter on vocals">Filtro de telefone</option>
+          <option value="double-tracked harmonies">Harmonias duplas</option>
+          <option value="front-throat close-mic dry">Close-mic seco — garganta frontal</option>
+          <option value="vinyl crackle vintage vocal">Vintage vinyl crackle</option>
+          <option value="deep delay echo on vocals">Deep delay / echo</option>
+          <option value="vocoder effect">Vocoder</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- Use original vs generate -->
+    <div class="field" style="margin-top:14px;">
+      <label class="fl">Modo de Geração Vocal</label>
+      <div class="v-toggle-row">
+        <button class="v-toggle-btn on" id="vgen_btn" onclick="setVGen('generate')">
+          GERAR NOVA VOZ
+        </button>
+        <button class="v-toggle-btn" id="vorig_btn" onclick="setVGen('original')">
+          USAR ORIGINAL (AMOSTRA EXACTA)
+        </button>
+      </div>
+      <div class="hint" id="vgen_hint">Suno vai criar uma nova voz baseada nos parâmetros selecionados</div>
+    </div>
+  </div>
+
+  <div class="v-mode" id="vmode_sample">
+    <div class="g2">
+      <div class="field">
+        <label class="fl">Fonte da Amostra</label>
+        <select id="sample_source">
+          <option value="original audio sample supplied">Amostra de áudio original (enviada)</option>
+          <option value="supplied vocalist audio reference">Referência de vocalista próprio</option>
+          <option value="remix source audio">Áudio fonte de remix</option>
+        </select>
+      </div>
+      <div class="field">
+        <label class="fl">Tratamento</label>
+        <select id="sample_treat">
+          <option value="preserve original vocal performance exactly">Preservar performance original exatamente</option>
+          <option value="match vocal character of supplied sample">Corresponder carácter da amostra</option>
+          <option value="chopped and rearranged from sample">Cortado e rearranjado</option>
+          <option value="time-stretched from original">Time-stretched do original</option>
+          <option value="pitched to new key from original">Afinado para nova tonalidade</option>
+        </select>
+      </div>
+    </div>
+    <div class="fusion-badge" id="samplePromptBox" style="margin-top:12px; color: var(--azul-light);">
+      ↑ Configura acima — prompt de vocalista locked vai aparecer aqui
+    </div>
+    <div class="hint" style="margin-top:8px;">⚠ Com amostra: NÃO adicionar tags de género que possam desviar a voz. Este painel gera instrução locked para usar com MIDI input.</div>
+  </div>
+
+  <div class="v-mode" id="vmode_instrumental">
+    <div style="color: #4caf50; font-family: 'Josefin Sans'; font-size: 0.88em; letter-spacing: 2px; padding: 14px 0; font-weight: 700;">
+      ✓ INSTRUMENTAL — SEM VOCALISTA — todos os campos vocais ignorados
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════
+     3. PRODUCTION
+══════════════════════════════ -->
+<div class="sec-label"><span class="tile">03</span> Produção &amp; Ambiente</div>
+
+<div class="g3">
+  <div class="field">
+    <label class="fl">Estilo de Produção</label>
+    <select id="production">
+      <option value="polished professional mix">Polido e profissional</option>
+      <option value="warm analog recording">Analógico quente</option>
+      <option value="raw live folk recording">Folk ao vivo cru</option>
+      <option value="crisp modern digital">Digital moderno nítido</option>
+      <option value="lo-fi vintage texture">Lo-fi vintage</option>
+      <option value="underground raw urban">Underground urbano cru</option>
+      <option value="studio mastered maximum loudness">Masterizado máximo volume</option>
+      <option value="intimate acoustic recording">Acústico íntimo</option>
+      <option value="cinematic orchestral">Cinematográfico orquestral</option>
+    </select>
+  </div>
+  <div class="field">
+    <label class="fl">Atmosfera / Vibe</label>
+    <select id="mood">
+      <option value="saudade nostalgic melancholy">Saudade — melancolia nostálgica</option>
+      <option value="joyful celebration festive">Festa e alegria</option>
+      <option value="dark brooding intense">Escuro e intenso</option>
+      <option value="romantic passionate">Romântico e apaixonado</option>
+      <option value="spiritual devotional">Espiritual / devocional</option>
+      <option value="street defiant energy">Energia de rua — desafiante</option>
+      <option value="summer beach laid-back">Verão e praia — descontraído</option>
+      <option value="late night intimate">Noite tardia íntima</option>
+      <option value="proud patriotic anthem">Hino de orgulho</option>
+      <option value="bittersweet longing">Agridoce — saudade do amor</option>
+      <option value="raw anger political">Raiva crua / político</option>
+      <option value="uplifting euphoric">Eufórico e edificante</option>
+    </select>
+  </div>
+  <div class="field">
+    <label class="fl">Energia</label>
+    <select id="energy">
+      <option value="high energy dancefloor">Alta energia — dancefloor</option>
+      <option value="smooth laid-back groove">Suave e relaxado</option>
+      <option value="intimate and sparse">Íntimo e minimalista</option>
+      <option value="building dramatic intensity">Dramático — intensidade crescente</option>
+      <option value="mid-tempo groovy">Mid-tempo com groove</option>
+      <option value="peak time anthemic">Anthemic — pico da festa</option>
+      <option value="dark hypnotic driving">Escuro hipnótico</option>
+      <option value="gentle tender">Suave e ternurenho</option>
+    </select>
+  </div>
+</div>
+
+<div class="g3" style="margin-top:14px;">
+  <div class="field">
+    <label class="fl">Tempo</label>
+    <select id="tempo">
+      <option value="">— omitir (MIDI mode) —</option>
+      <option value="slow 65-75 BPM ballad">Lento — 65–75 BPM balada</option>
+      <option value="slow 80 BPM">Lento — 80 BPM</option>
+      <option value="mid 90-95 BPM">Mid — 90–95 BPM</option>
+      <option value="mid 100-105 BPM">Mid — 100–105 BPM</option>
+      <option value="medium 110 BPM">Médio — 110 BPM</option>
+      <option value="upbeat 120 BPM">Animado — 120 BPM</option>
+      <option value="fast 130 BPM">Rápido — 130 BPM</option>
+      <option value="fast 140 BPM">Rápido — 140 BPM</option>
+      <option value="uptempo 150+ BPM kuduro">Kuduro — 150+ BPM</option>
+    </select>
+    <div class="hint">Deixa em branco com MIDI input ativo</div>
+  </div>
+  <div class="field">
+    <label class="fl">Tom / Key</label>
+    <select id="key_sel">
+      <option value="">— omitir (key original) —</option>
+      <option value="F major dignified">F maior — dignificado</option>
+      <option value="G major bright">G maior — luminoso</option>
+      <option value="A minor soulful">Lá menor — soulful</option>
+      <option value="D minor dark">Ré menor — escuro</option>
+      <option value="E minor melancholic">Mi menor — melancólico</option>
+      <option value="C major">Dó maior</option>
+      <option value="Bb major warm">Sib maior — quente</option>
+      <option value="G# major picante">Sol# maior — picante</option>
+    </select>
+  </div>
+  <div class="field">
+    <label class="fl">Efeitos de Produção</label>
+    <select id="effects">
+      <option value="filter sweeps and builds">Filter sweeps e builds</option>
+      <option value="reverb and delay">Reverb e delay</option>
+      <option value="sidechain compression pumping">Sidechain pumping</option>
+      <option value="vinyl crackle texture">Textura vinyl crackle</option>
+      <option value="tape saturation warmth">Saturação de fita</option>
+      <option value="stutter glitch edits">Stutter / glitch</option>
+      <option value="reverse reverb tails">Reverb invertido</option>
+      <option value="white noise builds">Builds white noise</option>
+    </select>
+  </div>
+</div>
+
+<!-- ══════════════════════════════
+     4. INSTRUMENT LIBRARY
+══════════════════════════════ -->
+<div class="sec-label"><span class="tile">04</span> Biblioteca de Instrumentos</div>
+<div class="inst-library">
+  <div class="hint" style="margin-bottom:14px;">Clica para selecionar — estes instrumentos serão incluídos no estilo geral do prompt</div>
+
+  <div class="inst-group-label">GUITARRA PORTUGUESA &amp; FOLK</div>
+  <div class="inst-chips" id="instChips">
+    <span class="inst-chip" onclick="toggleInst(this)">Guitarra Portuguesa (Lisboa)</span>
+    <span class="inst-chip" onclick="toggleInst(this)">Guitarra Portuguesa (Coimbra)</span>
+    <span class="inst-chip" onclick="toggleInst(this)">Viola Braguesa</span>
+    <span class="inst-chip" onclick="toggleInst(this)">Viola Toeira</span>
+    <span class="inst-chip" onclick="toggleInst(this)">Viola Baixo</span>
+    <span class="inst-chip" onclick="toggleInst(this)">Bandolim</span>
+    <span class="inst-chip" onclick="toggleInst(this)">Guitarra Clássica</span>
+    <span class="inst-chip" onclick="toggleInst(this)">Cavaquinho</span>
+    <span class="inst-chip" onclick="toggleInst(this)">Requinta</span>
+    <span class="inst-chip" onclick="toggleInst(this)">Viola da Terra (Açores)</span>
+  </div>
+
+  <div class="inst-group-label">SOPROS &amp; FOLES</div>
+  <div class="inst-chips">
+    <span class="inst-chip" onclick="toggleInst(this)">Concertina (Gaita Minhota)</span>
+    <span class="inst-chip" onclick="toggleInst(this)">Gaita de Foles</span>
+    <span class="inst-chip" onclick="toggleInst(this)">Accordion</span>
+    <span class="inst-chip" onclick="toggleInst(this)">Órgão de Baile (Jorge Ferreira style)</span>
+    <span class="inst-chip" onclick="toggleInst(this)">Flauta</span>
+    <span class="inst-chip" onclick="toggleInst(this)">Clarinete</span>
+    <span class="inst-chip" onclick="toggleInst(this)">Trompete</span>
+    <span class="inst-chip" onclick="toggleInst(this)">Trombone</span>
+    <span class="inst-chip" onclick="toggleInst(this)">Saxophone</span>
+  </div>
+
+  <div class="inst-group-label">PERCUSSÃO LUSÓFONA</div>
+  <div class="inst-chips">
+    <span class="inst-chip" onclick="toggleInst(this)">Adufe</span>
+    <span class="inst-chip" onclick="toggleInst(this)">Bombo</span>
+    <span class="inst-chip" onclick="toggleInst(this)">Caixa / Snare</span>
+    <span class="inst-chip" onclick="toggleInst(this)">Pandeiro</span>
+    <span class="inst-chip" onclick="toggleInst(this)">Djembe</span>
+    <span class="inst-chip" onclick="toggleInst(this)">Atabaque</span>
+    <span class="inst-chip" onclick="toggleInst(this)">Timbal</span>
+    <span class="inst-chip" onclick="toggleInst(this)">Surdo</span>
+    <span class="inst-chip" onclick="toggleInst(this)">Ferrinho</span>
+    <span class="inst-chip" onclick="toggleInst(this)">Castanholas</span>
+    <span class="inst-chip" onclick="toggleInst(this)">Shaker</span>
+    <span class="inst-chip" onclick="toggleInst(this)">Congas</span>
+    <span class="inst-chip" onclick="toggleInst(this)">Foot Stomps</span>
+    <span class="inst-chip" onclick="toggleInst(this)">Hand Claps</span>
+  </div>
+
+  <div class="inst-group-label">CORDAS &amp; ORQUESTRA</div>
+  <div class="inst-chips">
+    <span class="inst-chip" onclick="toggleInst(this)">Violino</span>
+    <span class="inst-chip" onclick="toggleInst(this)">Viola de Arco</span>
+    <span class="inst-chip" onclick="toggleInst(this)">Violoncelo</span>
+    <span class="inst-chip" onclick="toggleInst(this)">Contrabaixo Acústico</span>
+    <span class="inst-chip" onclick="toggleInst(this)">String Section</span>
+    <span class="inst-chip" onclick="toggleInst(this)">Harpa</span>
+  </div>
+
+  <div class="inst-group-label">MODERN / ELECTRÓNICO</div>
+  <div class="inst-chips">
+    <span class="inst-chip" onclick="toggleInst(this)">808 Bass</span>
+    <span class="inst-chip" onclick="toggleInst(this)">Trap Drums</span>
+    <span class="inst-chip" onclick="toggleInst(this)">Techno Kicks</span>
+    <span class="inst-chip" onclick="toggleInst(this)">House Synth Pads</span>
+    <span class="inst-chip" onclick="toggleInst(this)">Dembow Rhythm</span>
+    <span class="inst-chip" onclick="toggleInst(this)">Kizomba Log Drum</span>
+    <span class="inst-chip" onclick="toggleInst(this)">Funk Bass</span>
+    <span class="inst-chip" onclick="toggleInst(this)">Rhodes Electric Piano</span>
+    <span class="inst-chip" onclick="toggleInst(this)">Hammond Organ</span>
+    <span class="inst-chip" onclick="toggleInst(this)">Brass Stabs</span>
+    <span class="inst-chip" onclick="toggleInst(this)">Lead Synth</span>
+    <span class="inst-chip" onclick="toggleInst(this)">Synth Pads</span>
+    <span class="inst-chip" onclick="toggleInst(this)">TB-303 Acid Bass</span>
+    <span class="inst-chip" onclick="toggleInst(this)">Minimoog Bass</span>
+    <span class="inst-chip" onclick="toggleInst(this)">Juno-106 Chords</span>
+    <span class="inst-chip" onclick="toggleInst(this)">Prophet-5 Stabs</span>
+    <span class="inst-chip" onclick="toggleInst(this)">DX7 FM Electric Piano</span>
+    <span class="inst-chip" onclick="toggleInst(this)">Hi-Hats (crisp)</span>
+    <span class="inst-chip" onclick="toggleInst(this)">Claps</span>
+    <span class="inst-chip" onclick="toggleInst(this)">Sub Bass</span>
+  </div>
+
+  <div class="inst-selected-display" id="instDisplay">
+    Nenhum instrumento selecionado ainda — clica em cima para construir o teu conjunto
+  </div>
+</div>
+
+<!-- ══════════════════════════════
+     5. SONG STRUCTURE
+══════════════════════════════ -->
+<div class="sec-label"><span class="tile">05</span> Estrutura da Música</div>
+
+<div class="structure-area">
+  <div class="hint" style="margin-bottom:14px;">Adiciona blocos e constrói a tua estrutura. Cada bloco tem letra, vibe e instrumentação específica.</div>
+
+  <div class="block-palette">
+    <span style="font-size:0.72em; letter-spacing:2px; color:#666; line-height:26px; margin-right:4px;">ADD:</span>
+    <button class="add-block-btn" onclick="addBlock('verse','Verso')">+ VERSO</button>
+    <button class="add-block-btn" onclick="addBlock('pre','Pré-Refrão')">+ PRÉ-REFRÃO</button>
+    <button class="add-block-btn" onclick="addBlock('chorus','Refrão')">+ REFRÃO</button>
+    <button class="add-block-btn" onclick="addBlock('bridge','Ponte')">+ PONTE</button>
+    <button class="add-block-btn" onclick="addBlock('build','Build-up')">+ BUILD-UP</button>
+    <button class="add-block-btn" onclick="addBlock('drop','Drop / Break')">+ DROP</button>
+    <button class="add-block-btn" onclick="addBlock('solo','Solo / Instrumental')">+ SOLO</button>
+    <button class="add-block-btn" onclick="addBlock('outro','Outro')">+ OUTRO</button>
+  </div>
+
+  <div class="blocks-list" id="blocksList">
+    <div style="text-align:center; color:#444; font-family:'IM Fell English',serif; font-style:italic; padding:30px 0; font-size:1.1em;">
+      A tua música ainda está vazia — adiciona o primeiro bloco acima
+    </div>
+  </div>
+</div>
+
+<!-- ══ GENERATE ══ -->
+<div class="ornament">❧ ❧ ❧</div>
+<button class="generate-btn" onclick="generatePrompt()">
+  Gerar Prompt Suno — <em>A Cozinha</em>
+</button>
+
+<!-- ══ OUTPUT ══ -->
+<div class="output-panel" id="outputPanel">
+  <div class="output-header">
+    <span>PROMPT GERADO</span>
+    <span class="char-pill" id="charPill">0 chars</span>
+  </div>
+  <div class="output-tabs">
+    <button class="out-tab on" onclick="setOutTab('full',this)">COMPLETO</button>
+    <button class="out-tab" onclick="setOutTab('style',this)">STYLE TAG</button>
+    <button class="out-tab" onclick="setOutTab('lyrics',this)">SÓ LETRAS</button>
+  </div>
+  <div class="out-pane on" id="pane_full">
+    <div class="prompt-text" id="pt_full"></div>
+    <div class="btn-row">
+      <button class="copy-btn" onclick="copyOut('full')">📋 Copiar Completo</button>
+      <button class="copy-btn" onclick="copyOut('style')">📋 Copiar Style Tag</button>
+      <button class="copy-btn" onclick="copyOut('lyrics')">📋 Copiar Letras</button>
+    </div>
+  </div>
+  <div class="out-pane" id="pane_style">
+    <div class="prompt-text" id="pt_style"></div>
+  </div>
+  <div class="out-pane" id="pane_lyrics">
+    <div class="prompt-text" id="pt_lyrics"></div>
+  </div>
+</div>
+
+</main>
+
+<!-- ══════════════════════════════
+     JAVASCRIPT
+══════════════════════════════ -->
+<script>
+// ── State ──
+let vocalMode = 'standard';
+let vocalGen = 'generate';
+let selectedGender = 'Male';
+const selectedInstruments = new Set();
+let blockCount = 0;
+let storedStyle = '';
+let storedLyrics = '';
+
+// ── Fusion display ──
+function updateFusion() {
+  const g1 = document.getElementById('genre1').value;
+  const fusions = [...document.querySelectorAll('#fusion_chips .chip.on')].map(c => c.textContent);
+  const disp = document.getElementById('fusion_display');
+  if (!fusions.length) {
+    disp.textContent = g1 + ' — sem fusão';
+    disp.style.color = 'var(--cream-dim)';
+  } else {
+    disp.textContent = '✦ ' + g1 + ' × ' + fusions.join(' × ');
+    disp.style.color = 'var(--terra-light)';
+  }
+}
+
+// ── Chip toggle ──
+function toggleChip(el, group) {
+  el.classList.toggle('on');
+  if (group === 'fusion') updateFusion();
+  if (group === 'vstyle') { /* passthrough */ }
+}
+
+// ── Gender ──
+function setGender(btn, val) {
+  document.querySelectorAll('.gender-btn').forEach(b => b.classList.remove('on'));
+  btn.classList.add('on');
+  selectedGender = val;
+}
+
+// ── Vocal mode ──
+function setVMode(mode, btn) {
+  vocalMode = mode;
+  document.querySelectorAll('.v-tab').forEach(t => t.classList.remove('on'));
+  btn.classList.add('on');
+  document.querySelectorAll('.v-mode').forEach(p => p.classList.remove('on'));
+  document.getElementById('vmode_' + mode).classList.add('on');
+  updateSampleBox();
+}
+
+// ── Vocal gen toggle ──
+function setVGen(mode) {
+  vocalGen = mode;
+  document.getElementById('vgen_btn').classList.toggle('on', mode === 'generate');
+  document.getElementById('vorig_btn').classList.toggle('on', mode === 'original');
+  const hint = document.getElementById('vgen_hint');
+  hint.textContent = mode === 'generate'
+    ? 'Suno vai criar uma nova voz baseada nos parâmetros selecionados'
+    : 'LOCKED: Usar a voz exacta da amostra de áudio enviada — NÃO gerar nova voz';
+}
+
+function updateSampleBox() {
+  const src = document.getElementById('sample_source')?.value || '';
+  const treat = document.getElementById('sample_treat')?.value || '';
+  const box = document.getElementById('samplePromptBox');
+  if (box && src && treat) {
+    box.textContent = `[${src} + ${treat} + match vocal timbre and character of supplied audio + DO NOT drift to generic vocals + preserve original artist identity]`;
+  }
+}
+
+document.getElementById('sample_source')?.addEventListener('change', updateSampleBox);
+document.getElementById('sample_treat')?.addEventListener('change', updateSampleBox);
+
+// ── Instruments ──
+function toggleInst(el) {
+  const name = el.textContent.trim();
+  if (selectedInstruments.has(name)) {
+    selectedInstruments.delete(name);
+    el.classList.remove('selected');
+  } else {
+    selectedInstruments.add(name);
+    el.classList.add('selected');
+  }
+  const disp = document.getElementById('instDisplay');
+  if (selectedInstruments.size === 0) {
+    disp.textContent = 'Nenhum instrumento selecionado ainda — clica em cima para construir o teu conjunto';
+    disp.style.color = '';
+  } else {
+    disp.textContent = [...selectedInstruments].join(' · ');
+    disp.style.color = 'var(--olive-light)';
+  }
+}
+
+// ── Song blocks ──
+const pillClass = {
+  verse: 'pill-verse', pre: 'pill-pre', chorus: 'pill-chorus',
+  bridge: 'pill-bridge', build: 'pill-build', drop: 'pill-drop',
+  solo: 'pill-solo', outro: 'pill-outro'
+};
+
+function addBlock(type, label) {
+  blockCount++;
+  const id = 'block_' + blockCount;
+
+  // Clear empty state
+  const list = document.getElementById('blocksList');
+  const empty = list.querySelector('div[style]');
+  if (empty && empty.textContent.includes('vazia')) empty.remove();
+
+  const div = document.createElement('div');
+  div.className = 'song-block';
+  div.dataset.type = type;
+  div.dataset.id = blockCount;
+
+  div.innerHTML = `
+    <div class="block-header" onclick="toggleBlockBody('${id}')">
+      <span class="block-type-pill ${pillClass[type]}">${label}</span>
+      <span style="font-size:0.8em; color:#666; font-style:italic;" id="${id}_title">#${blockCount}</span>
+      <div class="block-move-btns">
+        <button class="move-btn" onclick="event.stopPropagation(); moveBlock(this,'up')" title="Mover acima">↑</button>
+        <button class="move-btn" onclick="event.stopPropagation(); moveBlock(this,'down')" title="Mover abaixo">↓</button>
+        <button class="delete-btn" onclick="event.stopPropagation(); deleteBlock(this)" title="Remover">✕</button>
+      </div>
+    </div>
+    <div class="block-body" id="${id}_body">
+      <textarea id="${id}_lyrics" placeholder="Letras para este bloco — ou deixa em branco para instrumental…" style="grid-column:1/-1;"></textarea>
+      <div class="field">
+        <label class="fl">Vibe / Intensidade</label>
+        <select id="${id}_vibe">
+          <option value="">— default —</option>
+          <option value="intimate and sparse">Íntimo e minimalista</option>
+          <option value="building tension">Tensão crescente</option>
+          <option value="explosive full energy">Explosivo — energia total</option>
+          <option value="melancholic stripped back">Melancólico — despido</option>
+          <option value="triumphant anthemic">Triunfante — anthemic</option>
+          <option value="groove-driven hypnotic">Hipnótico com groove</option>
+          <option value="aggressive intense">Agressivo e intenso</option>
+          <option value="tender emotional">Ternurenho e emocional</option>
+          <option value="playful energetic">Brincalhão e enérgico</option>
+        </select>
+      </div>
+      <div class="field">
+        <label class="fl">Instrumentação Específica</label>
+        <input type="text" id="${id}_inst" placeholder="ex: só guitarra portuguesa + voz, ou full band…">
+      </div>
+    </div>
+  `;
+
+  list.appendChild(div);
+}
+
+function toggleBlockBody(id) {
+  const body = document.getElementById(id + '_body');
+  body.style.display = body.style.display === 'none' ? '' : 'none';
+}
+
+function moveBlock(btn, dir) {
+  const block = btn.closest('.song-block');
+  const list = block.parentNode;
+  if (dir === 'up' && block.previousElementSibling) {
+    list.insertBefore(block, block.previousElementSibling);
+  } else if (dir === 'down' && block.nextElementSibling) {
+    list.insertBefore(block.nextElementSibling, block);
+  }
+}
+
+function deleteBlock(btn) {
+  const block = btn.closest('.song-block');
+  block.remove();
+  const list = document.getElementById('blocksList');
+  if (!list.querySelector('.song-block')) {
+    list.innerHTML = `<div style="text-align:center; color:#444; font-family:'IM Fell English',serif; font-style:italic; padding:30px 0; font-size:1.1em;">A tua música ainda está vazia — adiciona o primeiro bloco acima</div>`;
+  }
+}
+
+// ── Output tabs ──
+function setOutTab(tab, btn) {
+  document.querySelectorAll('.out-tab').forEach(t => t.classList.remove('on'));
+  document.querySelectorAll('.out-pane').forEach(p => p.classList.remove('on'));
+  btn.classList.add('on');
+  document.getElementById('pane_' + tab).classList.add('on');
+}
+
+// ── MAIN GENERATOR ──
+function generatePrompt() {
+  const g1 = document.getElementById('genre1').value;
+  const fusions = [...document.querySelectorAll('#fusion_chips .chip.on')].map(c => c.textContent);
+  const lang = document.getElementById('lang_sel').value;
+  const production = document.getElementById('production').value;
+  const mood = document.getElementById('mood').value;
+  const energy = document.getElementById('energy').value;
+  const tempo = document.getElementById('tempo').value;
+  const key = document.getElementById('key_sel').value;
+  const effects = document.getElementById('effects').value;
+
+  // Vocals
+  const vstyles = [...document.querySelectorAll('#vstyle_chips .chip.on')].map(c => c.textContent);
+  const refArtist = document.getElementById('ref_artist')?.value?.trim() || '';
+  const vfx = document.getElementById('vocal_fx')?.value || '';
+
+  // Instruments
+  const instList = [...selectedInstruments];
+
+  // ── BUILD STYLE TAG ──
+  let parts = [];
+
+  // Genre
+  if (fusions.length) {
+    parts.push(g1 + ' × ' + fusions.join(' × '));
+  } else {
+    parts.push(g1);
+  }
+
+  // Language
+  parts.push(lang);
+
+  // Instruments
+  if (instList.length) parts.push(instList.join(' + '));
+
+  // Vocals
+  if (vocalMode === 'instrumental') {
+    parts.push('INSTRUMENTAL NO VOCALS');
+  } else if (vocalMode === 'sample') {
+    const src = document.getElementById('sample_source').value;
+    const treat = document.getElementById('sample_treat').value;
+    parts.push(`${src} + ${treat} + match vocal timbre and character of supplied audio + DO NOT drift to generic vocals`);
+  } else {
+    const genderMap = { Male: 'male vocals', Female: 'female vocals', Duo: 'male and female duo vocals' };
+    parts.push(genderMap[selectedGender] || 'vocals');
+    if (vstyles.length) parts.push(vstyles.join(' + '));
+    if (vfx) parts.push(vfx);
+    if (refArtist) parts.push(`vocal character reference: ${refArtist}`);
+    if (vocalGen === 'original') parts.push('USE ORIGINAL VOCAL SAMPLE EXACTLY — DO NOT generate new voice');
+  }
+
+  // Production
+  parts.push(production);
+  parts.push(mood);
+  parts.push(energy);
+  parts.push(effects);
+  if (tempo) parts.push(tempo);
+  if (key) parts.push(`Key: ${key}`);
+
+  storedStyle = '[' + parts.filter(Boolean).join(' + ') + ']';
+
+  // ── BUILD LYRICS BODY ──
+  const blocks = document.querySelectorAll('#blocksList .song-block');
+  let lyricsBody = '';
+  const blockTypeLabel = {
+    verse: 'Verso', pre: 'Pré-Refrão', chorus: 'Refrão',
+    bridge: 'Ponte', build: 'Build-up', drop: 'Drop', solo: 'Solo', outro: 'Outro'
+  };
+
+  blocks.forEach((block, i) => {
+    const id = 'block_' + block.dataset.id;
+    const type = block.dataset.type;
+    const label = blockTypeLabel[type] || type;
+    const lyrics = document.getElementById(id + '_lyrics')?.value?.trim() || '';
+    const vibe = document.getElementById(id + '_vibe')?.value || '';
+    const inst = document.getElementById(id + '_inst')?.value?.trim() || '';
+
+    let notes = [];
+    if (vibe) notes.push(vibe);
+    if (inst) notes.push(inst);
+
+    const noteStr = notes.length ? `: ${notes.join(' — ')}` : '';
+    lyricsBody += `\n[${label}${noteStr}]\n`;
+    if (lyrics) lyricsBody += lyrics + '\n';
+  });
+
+  storedLyrics = lyricsBody.trim();
+
+  const fullPrompt = storedStyle + '\n\n' + storedLyrics;
+
+  // ── Display ──
+  document.getElementById('pt_full').textContent = fullPrompt;
+  document.getElementById('pt_style').textContent = storedStyle;
+  document.getElementById('pt_lyrics').textContent = storedLyrics || '(sem letras — instrumental)';
+
+  const len = fullPrompt.length;
+  const pill = document.getElementById('charPill');
+  pill.textContent = `${len} chars`;
+  pill.className = 'char-pill' + (len > 4800 ? ' warn' : '');
+
+  document.getElementById('outputPanel').classList.add('show');
+  document.getElementById('outputPanel').scrollIntoView({ behavior: 'smooth' });
+}
+
+// ── Copy ──
+function copyOut(which) {
+  const text = which === 'style' ? storedStyle : which === 'lyrics' ? storedLyrics : document.getElementById('pt_full').textContent;
+  navigator.clipboard.writeText(text).then(() => {
+    const btns = document.querySelectorAll('.copy-btn');
+    btns.forEach(b => {
+      if (b.textContent.toLowerCase().includes(which === 'full' ? 'complet' : which === 'style' ? 'style' : 'letra')) {
+        const orig = b.textContent;
+        b.textContent = '✅ Copiado!';
+        setTimeout(() => b.textContent = orig, 2000);
+      }
+    });
+  });
+}
+
+// ── Init ──
+updateFusion();
+</script>
+</body>
+</html>
